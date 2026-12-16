@@ -20,5 +20,15 @@ V5.2: Progress → Workout History supports editing, manually creating and delet
 
 V5.2: Aura Ascension archive panels, session chips, SVG action icons and anchored custom selectors in history editor. Native date/time and confirmation dialogs retained.
 
-## V6.2 Nutrition Ascension
+## V6.4 Nutrition Ascension
 Upload every file in this ZIP to the existing GitHub Pages root. Export a backup first. Training and nutrition share the original storage key and JSON backup. The top toggle switches modes. Quick macro entry accepts calories and macros directly, and reusable foods can be saved. Barcode and OCR libraries load from jsDelivr on demand; network and camera permissions required for first use, and offline scanner availability is not guaranteed. Open Food Facts supplies online product data (ODbL); review values before saving. OCR is local and recognizes common English label fields; other nutrients can be entered manually. Missing values are not measured zeros. Adaptive estimates are approximate, not clinical recommendations. Reminders only fire while the app is running. Nutrition art is adapted from existing anime header artwork with a new vector overlay. No live iPhone or external API tests performed.
+
+## Muscle Intelligence
+Tap muscle regions on either training avatar. Home has a rear/front toggle. History is reconstructed from completed workouts, with estimated 1RM or unweighted rep changes against previous lifetime best, not historical rank changes.
+
+V6.4: 15 exercise-specific anime crops from approved concept; remaining catalog entries use existing vector diagrams with aura background. No realistic exercise photos remain. Border colors are preview only.
+
+V6.4: 15 exercise-specific anime crops from approved concept; remaining catalog entries use existing vector diagrams with aura background. No realistic exercise photos remain. Border colors are preview only.
+
+## V6.5 — Aura Frames
+Settings → Appearance → Border color (also available in Nutrition Settings). Six options: Sapphire, Crimson, Jade, Amethyst, Royal Gold, Frost Silver. The choice is stored in the original local data and backup; colors apply to outlines, not blue panel fills, artwork, rank or macro indicators. All 40 built-in exercises use embedded anime artwork (15 approved crops plus 25 newly generated illustrations); custom exercises without matching catalog art retain the muscle diagram fallback. Artwork is stylized, not a form instruction. Upload all 17 root files; the new cache version refreshes offline assets.
