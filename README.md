@@ -34,3 +34,6 @@ Hunter Association (navy and gold) is now the default theme. Existing installati
 
 ## V4.1
 Month/week calendar, saved-routine scheduling, completed workout indicators, and UI refinements. Existing exercise illustrations retained.
+
+## Release updates
+For every minor release, update the visible header version, HTML title and service worker CACHE identifier. Keep the existing local storage key. Navigation checks the network first and falls back to the offline shell.
