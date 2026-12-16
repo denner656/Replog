@@ -6,3 +6,8 @@ Icon assets use the exact user-supplied blue aura artwork, resized only.
 V4.6: custom set menu, interactive stylized muscle map, local rolling 28-day ranks, XP, quests and achievements. No online leaderboard. Upload all nine files to existing root. Back up data first.
 
 V4.6: Home rank, 25 divisions, rank emblems, RP, observed peak and local rank history (last 200 changes), rank-colored aura. Peak/history begin on first V4.6 launch; prior rank history cannot be reconstructed.
+
+
+V4.8 Aura Ascension: upload all files to existing repository root. New theme and layout selected once on upgrade; previous choices remain available. Avatar artwork uses cropped concept art with interactive rank overlays. Back up data first. No cloud sync added.
+
+V4.8: cinematic metallic frames, centered crystalline rank, improved workout fields and anchored menu, calendar markers, muscle bars, and consistent navigation. Existing data and appearance choices retained.
