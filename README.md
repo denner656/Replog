@@ -1,3 +1,7 @@
+RepLog V4.3 — selectable UI layouts
+
+Settings > Appearance > UI layout. Five independent layouts; Hunter Guild is the default for users without a saved layout. Existing color themes and data key remain unchanged. Blade Dojo uses original CSS wood grain and slash textures. All V4.2 exercise photos retained. Upload all five files to the same repository root. Back up data first.
+
 # RepLog v3 — iPhone workout tracker
 
 ## Version 3 additions
