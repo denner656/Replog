@@ -1,29 +1,25 @@
-# Osu Fitness V7.7
+# Osu Fitness V8.0 • Awakening
 
-## Update from V6.5
+## Upgrade from V7.9
 
-1. Export a JSON backup from Settings in the app you currently use.
-2. Extract the ZIP and upload all 59 files together to the existing GitHub Pages publishing directory. Keep index.html at the same level as the other files. Keep the same site address and browser or installed app.
-3. Launch online and allow the new offline cache to finish. Reopen the app and check for V7.7. Verify your history, food log and appearance before going offline.
+Export a full JSON backup in Settings. Extract the archive and upload all 62 files together to the same publishing directory on GitHub Pages. Keep the existing address, browser and installed app. Open online, allow the cache to refresh and reopen. Verify V8.0 and your history before going offline. Keep your exported backup.
 
-This release keeps the replog_data_v1 storage key. Clearing site data can remove both live data and local snapshots. Store an exported backup outside the browser. No cloud sync is included.
+## Where to find the new features
 
-## During a workout
+- Routines → Generate workout. Choose focus, available equipment and time. The generator favors muscle groups with less logged load over 72 hours. Durations are approximate. Start the proposed sets or save the exercise list as a routine. Body-weight movements can require supports.
+- Workout → Swap exercise. Filter alternatives by equipment. Entered sets stay with their original movement. Check the target muscle before swapping. Tap the floating session clock to return to logging.
+- Progress → Progress photo vault. Create a passphrase and select photos to compare. Device storage and HTTPS are required. Images are recompressed as JPEG with a longest side of up to 1,800 pixels. Photo dates are visible in device storage. Images are encrypted with AES-GCM using a key derived via PBKDF2. Close or background the vault to lock it.
+- Home → Awakening. Peak rank increases the avatar aura, adds orbit rings at Disciple and a crest at Champion. The existing avatar art is retained. Six cosmetic effects unlock across the training, strength and nutrition branches at one and five training days, record gains or nutrition days. Equip one at a time.
+- Training settings → Dashboard, sound & effects. Reorder and hide sections, enable rank frames, OLED black and sound, or preview a promotion. Sound starts off. Reduce Motion disables animations. Haptics depend on device support.
+- Nutrition → Meal prep. Load a saved recipe or enter the whole batch. Use the cooked weight and each person's meal count and desired calories. Portions scale proportionally to use the whole batch, so actual calories can differ from targets. Save each serving as a food. Missing ingredients or label data can understate totals.
+- Nutrition → Heatmap. Compare seven days against personal nutrient goals. Tap a nutrient to edit its goal and a cell for data coverage. Without a goal, shading is relative to the highest day. A dash means unknown.
+- Nutrition → Maintenance. See the estimate from the previous 28 complete days or try manual averages. The estimate depends on consistent logging and weight trends. It is approximate. Manual results do not change targets.
+- Nutrition → Inventory. Set quantities, units, restock levels and optional use-by dates. Update stock manually. Send shortages to the existing grocery list.
 
-The target panel uses the heaviest working set from your most recent session for that exercise, breaking ties by reps. It suggests one extra rep, holds after a failure set or zero reps in reserve, or suggests 2.5 kg or 5 lb more for 10 reps after two sets of at least 12 at the same top weight. Warm-ups are excluded. Adjust targets to your equipment and ability. Use target fills an unchecked row. Mark it complete when finished.
+## Backups and privacy
 
-Finish workout lets you review typed but unchecked sets. Untouched automatic copies and suggested targets are excluded. Return to editing to fix partial entries. A workout needs at least one valid set.
+Training, nutrition, inventory and display preferences use the existing replog_data_v1 key. The vault uses separate IndexedDB storage. Export the encrypted vault separately and keep its passphrase somewhere safe. No passphrase reset or cloud copy is available. To restore on a fresh device, create a vault, import the encrypted file and enter the original passphrase. Imports merge photos by ID. Restoring standard JSON leaves photos alone. Clearing all data removes the vault too. Browser storage deletion can erase both stores.
 
-## Progress and recovery
+## Verification
 
-Progress shows a front and rear map of estimated training load. Tap any muscle for history. Working sets count once for primary muscles and half for secondary muscles. Each contribution fades to zero over 72 hours. This is a workload estimate and cannot establish readiness or diagnose injury. The separate 28-day mastery rankings are unchanged.
-
-## Backups
-
-Settings includes local recovery. Snapshots are created before the first change of a new day when prior data exists, after workouts, before restoring a backup and around selected history changes. You can also create a snapshot manually. Up to four distinct snapshots are kept as space permits. Restoring replaces current training and nutrition data. Export full backup saves the current data without the snapshot collection.
-
-## Offline use and verification
-
-The app shell and all 40 exercise images are cached together. Barcode lookup needs a connection and scanner libraries may require network access. Reminders run only while the app is open.
-
-Automated JavaScript simulations covered V6.5 migration with a pending workout, nutrition and a saved border, session review, routine starts, next-session targets, load decay, both navigation modes, storage, import, restore and a simulated service worker cache. All 40 WebP exercise files decoded. Real browser layout, offline relaunch, camera, external APIs and physical iPhone behavior still need device verification.
+JavaScript simulations covered V7.9 migration, planning, swaps, workout logging, calendar views, nutrition entries, batch allocation, maintenance math, stock shortages, dashboard order, backup restore and cache installation. Encryption round-trip and wrong-key rejection were checked separately. Physical iPhone rendering, image picker, IndexedDB persistence, animation, sound, haptics and offline relaunch remain unverified. Barcode lookup and first-time scanner loading may require network access.

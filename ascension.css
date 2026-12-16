@@ -31,3 +31,42 @@ body :is(input,select,textarea){font-size:16px}
 body[data-layout=ascension] :is(.nhero,.v7,.hint7) h2{font-weight:850;font-style:italic}
 body[data-layout=ascension] .page :is(button,input,select),#nutrition :is(button,input,select){touch-action:manipulation}
 @media(max-width:400px){.copy7{flex-wrap:wrap}#activeSession .row{flex-wrap:wrap}.v7 h2{font-size:21px}}
+
+@media (prefers-reduced-motion: no-preference){
+  body .page.active, #nbody.tab-arrival{
+    animation: auraArrival 360ms both;
+  }
+  @keyframes auraArrival{
+    0%{opacity:.65;transform:translateY(15px);animation-timing-function:cubic-bezier(.22,.64,.36,1)}
+    52%{opacity:1;transform:translateY(-4px);animation-timing-function:ease-in-out}
+    79%{transform:translateY(1.5px);animation-timing-function:ease-out}
+    100%{opacity:1;transform:none}
+  }
+  body :is(.nav,.nnav,#modeSwitch) button{
+    transition:transform .29s cubic-bezier(.2,1.85,.45,1),opacity .15s;
+  }
+  body :is(.nav,.nnav,#modeSwitch) button:active{
+    transform:scale(.92);transition:transform 75ms ease-out;
+  }
+}
+
+/* Keep the entire day cell tappable and the numeral upright. */
+#calendarGrid .calday:is(.today,.chosen){
+  position:relative;isolation:isolate;background:transparent!important;
+  border-color:transparent!important;box-shadow:none!important;outline:none;
+  color:#fff;overflow:visible;
+}
+#calendarGrid .calday:is(.today,.chosen)::before,
+#calendarGrid .calday:is(.today,.chosen)::after{
+  content:"";position:absolute;inset:0;margin:auto;pointer-events:none;
+  width:min(100%,44px);height:100%;max-height:44px;z-index:-2;
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+  background:var(--frame-color,#70bcff);
+}
+#calendarGrid .calday:is(.today,.chosen)::after{
+  z-index:-1;transform:scale(.88);background:#08162e;
+}
+#calendarGrid .calday.chosen::after{background:linear-gradient(145deg,#2275df,#164da3 58%,#092659)}
+#calendarGrid .calday:is(.today,.chosen) span:first-child{line-height:1.1}
+#calendarGrid .calday:is(.today,.chosen) .calmarks{min-height:0;font-size:9px;line-height:10px;letter-spacing:0}
+#calendarGrid .calday:is(.today,.chosen):focus-visible{outline:2px solid #c6ebff}

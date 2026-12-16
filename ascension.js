@@ -81,10 +81,10 @@ function finishWorkout(){
 function commit7(included){
  const exercises=active.exercises.map(e=>({...e,sets:e.sets.filter(s=>s.done||included.includes(s)).map(s=>({...s,done:true,suggested:false}))})).filter(e=>e.sets.length);
  if(!exercises.length)return alert('Select or complete at least one set.');
- const before=data;
+ const before=data;const pr=V.record(exercises);
  data={...data,activeWorkout:null,workouts:[{...active,finished:new Date().toISOString(),exercises},...data.workouts],schedule:data.schedule.filter(p=>!active.planId||p.id!==active.planId)};
  if(!persist7()){data=before;return alert('Save failed. Your session is still open.')}
- active=null;$('review7').close();stopRest();renderActive();renderAll();checkpoint('Workout saved');showPage('history')
+ active=null;$('review7').close();stopRest();renderActive();renderAll();checkpoint('Workout saved');showPage('history');if(pr)V.celebrate('Personal record',pr,1)
 }
 let sessionCache7=null;
 function lastSessions(){
