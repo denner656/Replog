@@ -5,7 +5,7 @@
   "display": "standalone",
   "background_color": "#080d0b",
   "theme_color": "#080d0b",
-  "description": "Local-first workout tracker with exercise library and progression charts",
+  "description": "Local-first training and nutrition tracker",
   "icons": [
     {
       "src": "icon-192.png",
