@@ -1,34 +1,29 @@
-# Osu Fitness V4.6
-Upload all nine files to the existing repository root. Keep the same URL and storage key replog_data_v1. Blue Aura is the default for users without a saved layout; existing selections are retained. Select Settings > UI Layout > Blue Aura to activate it. Existing iOS Home Screen icons may require adding the site again; export a backup first.
+# Osu Fitness V7.7
 
-Icon assets use the exact user-supplied blue aura artwork, resized only.
+## Update from V6.5
 
-V4.6: custom set menu, interactive stylized muscle map, local rolling 28-day ranks, XP, quests and achievements. No online leaderboard. Upload all nine files to existing root. Back up data first.
+1. Export a JSON backup from Settings in the app you currently use.
+2. Extract the ZIP and upload all 59 files together to the existing GitHub Pages publishing directory. Keep index.html at the same level as the other files. Keep the same site address and browser or installed app.
+3. Launch online and allow the new offline cache to finish. Reopen the app and check for V7.7. Verify your history, food log and appearance before going offline.
 
-V4.6: Home rank, 25 divisions, rank emblems, RP, observed peak and local rank history (last 200 changes), rank-colored aura. Peak/history begin on first V4.6 launch; prior rank history cannot be reconstructed.
+This release keeps the replog_data_v1 storage key. Clearing site data can remove both live data and local snapshots. Store an exported backup outside the browser. No cloud sync is included.
 
+## During a workout
 
-V5.2 Aura Ascension: upload all files to existing repository root. New theme and layout selected once on upgrade; previous choices remain available. Avatar artwork uses cropped concept art with interactive rank overlays. Back up data first. No cloud sync added.
+The target panel uses the heaviest working set from your most recent session for that exercise, breaking ties by reps. It suggests one extra rep, holds after a failure set or zero reps in reserve, or suggests 2.5 kg or 5 lb more for 10 reps after two sets of at least 12 at the same top weight. Warm-ups are excluded. Adjust targets to your equipment and ability. Use target fills an unchecked row. Mark it complete when finished.
 
-V5.2: cinematic metallic frames, centered crystalline rank, improved workout fields and anchored menu, calendar markers, muscle bars, and consistent navigation. Existing data and appearance choices retained.
-\nV5.2: compact rank banner, rank guide, live home muscle avatar and refined cinematic styling.
+Finish workout lets you review typed but unchecked sets. Untouched automatic copies and suggested targets are excluded. Return to editing to fix partial entries. A workout needs at least one valid set.
 
-V5.2: blueprint header crop, dynamic rank banner and callouts, six navigation icons, training overview and shared angular styling. Upload every file. History remains accessible via Home recent activity.
+## Progress and recovery
 
+Progress shows a front and rear map of estimated training load. Tap any muscle for history. Working sets count once for primary muscles and half for secondary muscles. Each contribution fades to zero over 72 hours. This is a workload estimate and cannot establish readiness or diagnose injury. The separate 28-day mastery rankings are unchanged.
 
-V5.2: Progress → Workout History supports editing, manually creating and deleting completed workouts. Changes update derived stats; existing lifetime peak rank is retained. Back up before deleting.
+## Backups
 
-V5.2: Aura Ascension archive panels, session chips, SVG action icons and anchored custom selectors in history editor. Native date/time and confirmation dialogs retained.
+Settings includes local recovery. Snapshots are created before the first change of a new day when prior data exists, after workouts, before restoring a backup and around selected history changes. You can also create a snapshot manually. Up to four distinct snapshots are kept as space permits. Restoring replaces current training and nutrition data. Export full backup saves the current data without the snapshot collection.
 
-## V6.4 Nutrition Ascension
-Upload every file in this ZIP to the existing GitHub Pages root. Export a backup first. Training and nutrition share the original storage key and JSON backup. The top toggle switches modes. Quick macro entry accepts calories and macros directly, and reusable foods can be saved. Barcode and OCR libraries load from jsDelivr on demand; network and camera permissions required for first use, and offline scanner availability is not guaranteed. Open Food Facts supplies online product data (ODbL); review values before saving. OCR is local and recognizes common English label fields; other nutrients can be entered manually. Missing values are not measured zeros. Adaptive estimates are approximate, not clinical recommendations. Reminders only fire while the app is running. Nutrition art is adapted from existing anime header artwork with a new vector overlay. No live iPhone or external API tests performed.
+## Offline use and verification
 
-## Muscle Intelligence
-Tap muscle regions on either training avatar. Home has a rear/front toggle. History is reconstructed from completed workouts, with estimated 1RM or unweighted rep changes against previous lifetime best, not historical rank changes.
+The app shell and all 40 exercise images are cached together. Barcode lookup needs a connection and scanner libraries may require network access. Reminders run only while the app is open.
 
-V6.4: 15 exercise-specific anime crops from approved concept; remaining catalog entries use existing vector diagrams with aura background. No realistic exercise photos remain. Border colors are preview only.
-
-V6.4: 15 exercise-specific anime crops from approved concept; remaining catalog entries use existing vector diagrams with aura background. No realistic exercise photos remain. Border colors are preview only.
-
-## V6.5 — Aura Frames
-Settings → Appearance → Border color (also available in Nutrition Settings). Six options: Sapphire, Crimson, Jade, Amethyst, Royal Gold, Frost Silver. The choice is stored in the original local data and backup; colors apply to outlines, not blue panel fills, artwork, rank or macro indicators. All 40 built-in exercises use embedded anime artwork (15 approved crops plus 25 newly generated illustrations); custom exercises without matching catalog art retain the muscle diagram fallback. Artwork is stylized, not a form instruction. Upload all 17 root files; the new cache version refreshes offline assets.
+Automated JavaScript simulations covered V6.5 migration with a pending workout, nutrition and a saved border, session review, routine starts, next-session targets, load decay, both navigation modes, storage, import, restore and a simulated service worker cache. All 40 WebP exercise files decoded. Real browser layout, offline relaunch, camera, external APIs and physical iPhone behavior still need device verification.

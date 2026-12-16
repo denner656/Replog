@@ -1,0 +1,33 @@
+.v7,.hint7{--rim:var(--frame-color,#50adff);color:#eaf5ff;overflow-wrap:anywhere}
+#review7,.hint7,#notice7{background:linear-gradient(118deg,#10294d,#040a17 78%);border:1px solid var(--frame-color,#50adff);padding:15px;box-shadow:inset 0 0 18px #00449540}
+#review7{width:min(92vw,430px);max-height:84dvh;border-radius:10px;margin:auto;overflow:auto}
+#review7::backdrop{background:#010510df;backdrop-filter:blur(5px)}
+#notice7{position:sticky;top:0;z-index:999;color:white;font-size:14px}
+.v7 p,.v7 details,.hint7 p,.copy7{color:#b8cde6;font:14px/1.45 system-ui;margin:8px 0}
+.v7 h2,.v7 h3,.hint7 strong{letter-spacing:.045em;margin:7px 0;text-transform:uppercase}
+.v7 button,.hint7 button,.v7 summary{min-height:44px;cursor:pointer}
+.copy7{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #234573;justify-content:space-between}
+#review7 label{justify-content:flex-start;text-transform:none;letter-spacing:0}
+#review7 input{width:22px;height:22px;accent-color:var(--rim);flex:none}
+.hint7,#snapshots{margin:14px 0;padding:12px;border-left:3px solid var(--rim)}
+.hint7{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+.heat7{display:flex;justify-content:center;gap:9%;background:radial-gradient(ellipse,#12366c80,transparent 72%)}
+#recovery .heat7 svg{width:33%!important;height:auto!important;max-width:122px;position:static!important;aspect-ratio:.4!important}
+.key7,.loads7{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;font-size:13px;margin:12px 0}
+.loads7 button{position:relative;border:1px solid #31537e;background:linear-gradient(120deg,#122849,#060f21);color:#ecf6ff;text-align:left;font-size:14px;padding:10px;overflow:hidden}
+.loads7 i{position:absolute;bottom:0;left:0;height:3px}
+.v7 summary{padding:10px 0;color:#9fd5ff}
+body[data-layout=ascension] :is(dialog,.hint7,.loads7 button,.ncard,.secondary,input,select,textarea){border-color:color-mix(in srgb,var(--frame-color) 67%,#172944)}
+body :focus-visible{outline:2px solid #bce7ff;outline-offset:2px}
+body :is(input,select,textarea){font-size:16px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important}}
+#review7:not([open]){display:none}
+#review7[open]{position:fixed;inset:0;z-index:1000}
+#review7 label span{min-width:0}
+#activeSession .exercise-detail>div,#activeSession .setrow>*{min-width:0}
+#activeSession .setrow input{width:100%;min-height:44px}
+#activeSession .check,#activeSession .setnum{min-height:44px}
+body[data-layout=ascension] :is(.nhero,.v7,.hint7) h2{font-weight:850;font-style:italic}
+body[data-layout=ascension] .page :is(button,input,select),#nutrition :is(button,input,select){touch-action:manipulation}
+@media(max-width:400px){.copy7{flex-wrap:wrap}#activeSession .row{flex-wrap:wrap}.v7 h2{font-size:21px}}

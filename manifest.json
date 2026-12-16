@@ -3,8 +3,8 @@
   "short_name": "Osu Fitness",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#080d0b",
-  "theme_color": "#080d0b",
+  "background_color": "#030711",
+  "theme_color": "#030711",
   "description": "Local-first training and nutrition tracker",
   "icons": [
     {

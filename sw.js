@@ -1,5 +1,10 @@
-const CACHE='replog-v6-5-border-art-1';
-const FILES=['./','./index.html','./manifest.json','./icon.svg','./icon.png','./icon-192.png','./apple-touch-icon.png','./aura.webp','./avatar-front.webp','./avatar-back.webp','./header-art.webp','./energy-texture.webp','./blueprint-header.webp','./nutrition.js','./nutrition.css','./nutrition-art.svg'];
+const CACHE='replog-v7-7-01';
+const FILES=["./", "./apple-touch-icon.png", "./ascension.css", "./ascension.js", "./aura.webp", "./avatar-back.webp", "./avatar-front.webp", "./blueprint-header.webp", "./energy-texture.webp", "./exercise-00.webp", "./exercise-01.webp", "./exercise-02.webp", "./exercise-03.webp", "./exercise-04.webp", "./exercise-05.webp", "./exercise-06.webp", "./exercise-07.webp", "./exercise-08.webp", "./exercise-09.webp", "./exercise-10.webp", "./exercise-11.webp", "./exercise-12.webp", "./exercise-13.webp", "./exercise-14.webp", "./exercise-15.webp", "./exercise-16.webp", "./exercise-17.webp", "./exercise-18.webp", "./exercise-19.webp", "./exercise-20.webp", "./exercise-21.webp", "./exercise-22.webp", "./exercise-23.webp", "./exercise-24.webp", "./exercise-25.webp", "./exercise-26.webp", "./exercise-27.webp", "./exercise-28.webp", "./exercise-29.webp", "./exercise-30.webp", "./exercise-31.webp", "./exercise-32.webp", "./exercise-33.webp", "./exercise-34.webp", "./exercise-35.webp", "./exercise-36.webp", "./exercise-37.webp", "./exercise-38.webp", "./exercise-39.webp", "./header-art.webp", "./icon-192.png", "./icon.png", "./icon.svg", "./index.html", "./manifest.json", "./nutrition-art.svg", "./nutrition.css", "./nutrition.js"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('replog-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;if(e.request.mode==='navigate'){e.respondWith(fetch(e.request,{cache:'no-cache'}).then(async r=>{if(r.ok){const c=await caches.open(CACHE);await c.put('./index.html',r.clone())}return r}).catch(()=>caches.match('./index.html')));return;}e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));});
+self.addEventListener('fetch',e=>{
+ const u=new URL(e.request.url);
+ if(e.request.method!=='GET'||u.origin!==location.origin)return;
+ const key=e.request.mode==='navigate'?'./index.html':e.request;
+ e.respondWith(caches.open(CACHE).then(c=>c.match(key)).then(hit=>hit||fetch(e.request)));
+});
