@@ -1,0 +1,17 @@
+{
+  "name": "RepLog Workout Tracker",
+  "short_name": "RepLog",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080d0b",
+  "theme_color": "#080d0b",
+  "description": "Private, local-first workout tracker",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
