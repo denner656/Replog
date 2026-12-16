@@ -31,3 +31,6 @@
 
 ## Version 3.1 theme update
 Hunter Association (navy and gold) is now the default theme. Existing installations using the previous default Midnight Jade are migrated to Hunter Association on first launch after this update. Other theme selections are preserved. The service-worker cache version was bumped to ensure updated files are fetched.
+
+## V4.1
+Month/week calendar, saved-routine scheduling, completed workout indicators, and UI refinements. Existing exercise illustrations retained.
