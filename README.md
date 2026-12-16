@@ -37,3 +37,5 @@ Month/week calendar, saved-routine scheduling, completed workout indicators, and
 
 ## Release updates
 For every minor release, update the visible header version, HTML title and service worker CACHE identifier. Keep the existing local storage key. Navigation checks the network first and falls back to the offline shell.
+
+V4.2: 26 embedded generated exercise photographs; 14 remaining exercises retain illustrations. Images are illustrative, not verified technique instruction.

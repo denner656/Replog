@@ -1,4 +1,4 @@
-const CACHE='replog-v4-1-refresh2';
+const CACHE='replog-v4-2-photo1';
 const FILES=['./','./index.html','./manifest.json','./icon.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('replog-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
