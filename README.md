@@ -1,12 +1,12 @@
-# Osu Fitness V8.0 • Awakening
+# Osu Fitness V8.2 • Awakening
 
-## Upgrade from V7.9
+## Upgrade from V7.9 or V8.0
 
-Export a full JSON backup in Settings. Extract the archive and upload all 62 files together to the same publishing directory on GitHub Pages. Keep the existing address, browser and installed app. Open online, allow the cache to refresh and reopen. Verify V8.0 and your history before going offline. Keep your exported backup.
+Export a full JSON backup in Settings. Extract the archive and upload all 62 files together to the same publishing directory on GitHub Pages. Keep the existing address, browser and installed app. Open online, allow the cache to refresh and reopen. Verify V8.2 and your history before going offline. Keep your exported backup.
 
 ## Where to find the new features
 
-- Routines → Generate workout. Choose focus, available equipment and time. The generator favors muscle groups with less logged load over 72 hours. Durations are approximate. Start the proposed sets or save the exercise list as a routine. Body-weight movements can require supports.
+- Routines → Generate workout. Choose Full Body, Upper, Lower, Push, Pull or Legs, then select available equipment and time. The generator favors muscle groups with less logged load over 72 hours. Durations are approximate. Start the proposed sets or save the exercise list as a routine. Body-weight movements can require supports.
 - Workout → Swap exercise. Filter alternatives by equipment. Entered sets stay with their original movement. Check the target muscle before swapping. Tap the floating session clock to return to logging.
 - Progress → Progress photo vault. Create a passphrase and select photos to compare. Device storage and HTTPS are required. Images are recompressed as JPEG with a longest side of up to 1,800 pixels. Photo dates are visible in device storage. Images are encrypted with AES-GCM using a key derived via PBKDF2. Close or background the vault to lock it.
 - Home → Awakening. Peak rank increases the avatar aura, adds orbit rings at Disciple and a crest at Champion. The existing avatar art is retained. Six cosmetic effects unlock across the training, strength and nutrition branches at one and five training days, record gains or nutrition days. Equip one at a time.

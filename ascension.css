@@ -34,19 +34,19 @@ body[data-layout=ascension] .page :is(button,input,select),#nutrition :is(button
 
 @media (prefers-reduced-motion: no-preference){
   body .page.active, #nbody.tab-arrival{
-    animation: auraArrival 360ms both;
+    animation: auraArrival 340ms both;
   }
   @keyframes auraArrival{
-    0%{opacity:.65;transform:translateY(15px);animation-timing-function:cubic-bezier(.22,.64,.36,1)}
-    52%{opacity:1;transform:translateY(-4px);animation-timing-function:ease-in-out}
-    79%{transform:translateY(1.5px);animation-timing-function:ease-out}
+    0%{opacity:.65;transform:translateY(13px);animation-timing-function:cubic-bezier(.22,.64,.36,1)}
+    52%{opacity:1;transform:translateY(-3px);animation-timing-function:ease-in-out}
+    79%{transform:translateY(1px);animation-timing-function:ease-out}
     100%{opacity:1;transform:none}
   }
   body :is(.nav,.nnav,#modeSwitch) button{
-    transition:transform .29s cubic-bezier(.2,1.85,.45,1),opacity .15s;
+    transition:transform .27s cubic-bezier(.2,1.65,.45,1),opacity .15s;
   }
   body :is(.nav,.nnav,#modeSwitch) button:active{
-    transform:scale(.92);transition:transform 75ms ease-out;
+    transform:scale(.94);transition:transform 75ms ease-out;
   }
 }
 

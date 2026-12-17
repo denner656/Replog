@@ -5,19 +5,35 @@ function panel(title,html){
  if(!$('forge').open)$('forge').showModal();$('forge').scrollTop=0
 }
 function generate(){
- panel('Workout generator',`<div onchange="document.getElementById('plan8').innerHTML=''"><label>Focus<select id="focus8">${['Full body','Push','Pull','Legs','Chest','Back','Shoulders','Arms','Core'].map(x=>'<option>'+x+'</option>').join('')}</select></label><label>Time<select id="minutes8">${[15,30,45,60].map(n=>`<option value="${n}">${n} minutes</option>`).join('')}</select></label><h3>Available equipment</h3><div class="tools8">${[...new Set(catalog.map(x=>x.kind))].map(k=>`<label><input type="checkbox" name="kit8" value="${k}" checked> ${k==='body'?'Body weight':k}</label>`).join('')}</div><p>Lower 72-hour muscle loads get priority. Pull-ups and dips require a bar or support.</p></div>${button('Build session','build()')}<div id="plan8"></div>`)
+ panel('Workout generator',`<div onchange="document.getElementById('plan8').innerHTML=''"><label>Focus<select id="focus8">${['Full Body','Upper','Lower','Push','Pull','Legs'].map(x=>'<option>'+x+'</option>').join('')}</select></label><small>Lower includes deadlifts and back extensions. Legs focuses on quads, hamstrings, glutes and calves.</small><label>Time<select id="minutes8">${[15,30,45,60].map(n=>`<option value="${n}">${n} minutes</option>`).join('')}</select></label><h3>Available equipment</h3><div class="tools8">${[...new Set(catalog.map(x=>x.kind))].map(k=>`<label><input type="checkbox" name="kit8" value="${k}" checked> ${k==='body'?'Body weight':k}</label>`).join('')}</div><p>Lower 72-hour muscle loads get priority. Pull-ups and dips require a bar or support.</p></div>${button('Build session','build()')}<div id="plan8"></div>`)
 }
 let list=[],sessionName,sets;
 function library(){
  return catalog.concat([['Bodyweight Squat','Legs','Quadriceps',['Glutes']],['Glute Bridge','Legs','Glutes',['Hamstrings']],['Reverse Lunge','Legs','Quadriceps',['Glutes']],['Pike Push-Up','Shoulders','Front delts',['Triceps']],['Calf Raise','Legs','Calves',[]],['Dead Bug','Core','Abdominals',[]]].map(([name,group,primary,secondary])=>({name,group,primary,secondary,kind:'body'})))
 }
 function plan(f,kit,time,load){
- const groups={Push:['Chest','Shoulders'],Pull:['Back']};
- const pool=library().filter(e=>kit.includes(e.kind)&&(f==='Full body'||e.group===f||groups[f]?.includes(e.group)||(f==='Push'&&e.primary==='Triceps')||(f==='Pull'&&e.primary==='Biceps')));
+ const focus=e=>{
+  const hinge=e.primary==='Spinal erectors'||e.name==='Good Morning';
+  const lower=e.group==='Legs'||hinge;
+  const rear=e.primary==='Rear delts';
+  switch(f){
+   case 'Full Body':return true;
+   case 'Upper':return !lower&&e.group!=='Core';
+   case 'Lower':return lower;
+   case 'Push':return e.group==='Chest'||(e.group==='Shoulders'&&!rear)||e.primary==='Triceps';
+   case 'Pull':return e.group==='Back'||rear||['Biceps','Brachialis'].includes(e.primary);
+   case 'Legs':return e.group==='Legs'&&!hinge;
+   default:return false
+  }
+ };
+ const pool=library().filter(e=>kit.includes(e.kind)&&focus(e));
  const result=[],used={};
  const key=e=>muscleKey(e.primary)||e.group,score=e=>(load[key(e)]||0)+(used[key(e)]||0)*5+Math.random();
  while(pool.length&&result.length<Math.floor(time/(time<=30?6:8))){
- const pick=pool.map(e=>[score(e)+(f==='Full body'&&result.some(x=>x.group===e.group)?4:0),e]).sort((a,b)=>a[0]-b[0])[0][1];
+ const region=e=>e.group==='Legs'||e.primary==='Spinal erectors'?'lower':e.group==='Core'?'core':'upper';
+ const required=f==='Full Body'?['upper','lower'].filter(r=>!result.some(x=>region(x)===r)&&pool.some(x=>region(x)===r)):[];
+ const candidates=required.length?pool.filter(e=>required.includes(region(e))):pool;
+ const pick=candidates.map(e=>[score(e)+(['Full Body','Upper'].includes(f)&&result.some(x=>x.group===e.group)?4:0),e]).sort((a,b)=>a[0]-b[0])[0][1];
  result.push(pick);used[key(pick)]=(used[key(pick)]||0)+1;pool.splice(pool.indexOf(pick),1)
  }return result
 }

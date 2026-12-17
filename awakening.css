@@ -24,7 +24,7 @@
 #forge .heat8>*:nth-child(8n+1){position:sticky;left:0;background:#08162f;text-align:left}
 #elapsed{position:fixed;bottom:calc(90px + env(safe-area-inset-bottom));right:12px;z-index:45;font-variant-numeric:tabular-nums;box-shadow:0 4px 16px #0009;min-height:36px;padding:7px 10px}
 body[data-mode=nutrition] #elapsed{display:none}
-body[data-oled=true],body[data-oled=true] :is(.page,#nutrition,main,header,.nav,.nnav,.app){background:#000!important}
+body[data-oled=true],body[data-oled=true] :is(.page,#nutrition,main,.nav,.nnav,.app){background:#000!important}
 html:has(body[data-oled=true]){background:black}
 body[data-trim=true]{--frame-color:var(--rank8)!important}
 body[data-fx=true] .calday.chosen:after{animation:diamond8 2.3s ease-in-out infinite}
